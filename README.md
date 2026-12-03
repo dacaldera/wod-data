@@ -44,6 +44,9 @@ Each workout object:
 | `muscles` | `{ core, accessory }` × `{ worked, stretched }` maps of muscle id → load |
 | `groups` | Same shape for the 21 rollup groups |
 | `systems` | `{ core, accessory }` maps of system id → load |
+| `recovery` | For dates on or after 2026-11-30: `{ basis, items }` with a few general recovery ideas for the muscles just worked. Earlier dates are `null`. These are optional wind-downs, not medical advice. |
+
+`recovery.basis` is the day's top 4 muscles by core worked load (accessory work is left out, because those pieces are only done sometimes), each `{ "id", "name", "load" }`. `recovery.items` is 3-5 library entries, no duplicates, chosen to cover those muscles, with at least one stretch and one soft-tissue or easy-cardio option when possible. Each item is `{ "name", "type", "how", "dose", "targets" }`. `type` is one of `stretch`, `soft_tissue`, `light_cardio`, `mobility`.
 
 Every muscle, group, and system id is present on every day (unused ids are `0`). Load values are presence-weighted scores, not sets or pounds: a warm-up counts less than a main piece, and accessory work is stored separately from core work.
 
