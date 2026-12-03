@@ -524,7 +524,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-09-17",
@@ -812,7 +813,8 @@
           "balance": 1.0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-09-21",
@@ -1101,7 +1103,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-09-29",
@@ -1390,7 +1393,8 @@
           "balance": 1.0,
           "mobility": 1.0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-05",
@@ -1668,7 +1672,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-06",
@@ -1957,7 +1962,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-08",
@@ -2245,7 +2251,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-12",
@@ -2535,7 +2542,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-13",
@@ -2813,7 +2821,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-10-30",
@@ -3101,7 +3110,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-02",
@@ -3388,7 +3398,8 @@
           "balance": 0,
           "mobility": 1.0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-03",
@@ -3677,7 +3688,8 @@
           "balance": 0,
           "mobility": 1.0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-05",
@@ -3959,7 +3971,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-09",
@@ -4248,7 +4261,8 @@
           "balance": 1.0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-10",
@@ -4536,7 +4550,8 @@
           "balance": 1.0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-12",
@@ -4824,7 +4839,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-16",
@@ -5112,7 +5128,8 @@
           "balance": 1.0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-17",
@@ -5399,7 +5416,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-20",
@@ -5687,7 +5705,8 @@
           "balance": 1.0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-23",
@@ -5975,7 +5994,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-24",
@@ -6264,7 +6284,8 @@
           "balance": 0,
           "mobility": 0
         }
-      }
+      },
+      "recovery": null
     },
     {
       "date": "2026-11-30",
@@ -6552,6 +6573,89 @@
           "balance": 1.0,
           "mobility": 0
         }
+      },
+      "recovery": {
+        "basis": [
+          {
+            "id": "glutes",
+            "name": "glute max",
+            "load": 3.2
+          },
+          {
+            "id": "vastus",
+            "name": "vastus (lateralis / medialis)",
+            "load": 3.2
+          },
+          {
+            "id": "abs",
+            "name": "abs (rectus abdominis)",
+            "load": 2.55
+          },
+          {
+            "id": "rectus_femoris",
+            "name": "rectus femoris",
+            "load": 2.55
+          }
+        ],
+        "items": [
+          {
+            "name": "Couch stretch",
+            "type": "stretch",
+            "how": "Kneel in front of a couch or wall. Tuck one foot up the support so the shin is roughly vertical, and step the other foot forward into a lunge. Keep the ribcage tall and gently tuck the pelvis until the front of the back hip and thigh feels a stretch.",
+            "dose": "2 x 30-45s each side",
+            "targets": [
+              "hip_flexors",
+              "rectus_femoris",
+              "vastus"
+            ]
+          },
+          {
+            "name": "Foam roll quads",
+            "type": "soft_tissue",
+            "how": "Lie face down with a foam roller under the front of one thigh. Slowly roll from just above the knee to the front of the hip, pausing on tighter spots with easy pressure.",
+            "dose": "60-90s each side",
+            "targets": [
+              "vastus",
+              "rectus_femoris"
+            ]
+          },
+          {
+            "name": "Figure-four stretch",
+            "type": "stretch",
+            "how": "Lie on your back, cross one ankle over the opposite thigh, and draw the uncrossed leg toward the chest. You should feel this in the back of the crossed-side hip.",
+            "dose": "2 x 30-45s each side",
+            "targets": [
+              "glutes",
+              "glute_med"
+            ]
+          },
+          {
+            "name": "Cat-cow",
+            "type": "mobility",
+            "how": "On hands and knees, slowly round the spine toward the ceiling, then ease the chest and tailbone the other way. Move with the breath and stay in a comfortable range.",
+            "dose": "8-10 slow rounds",
+            "targets": [
+              "erectors",
+              "abs",
+              "rhomboids",
+              "obliques"
+            ]
+          },
+          {
+            "name": "Easy bike",
+            "type": "light_cardio",
+            "how": "Ride a bike or an easy air bike at a low effort, light resistance, and a comfortable cadence. This is a wind-down, not a workout.",
+            "dose": "5-10 min easy",
+            "targets": [
+              "vastus",
+              "rectus_femoris",
+              "glutes",
+              "hamstrings",
+              "gastrocnemius",
+              "soleus"
+            ]
+          }
+        ]
       }
     },
     {
@@ -6841,6 +6945,84 @@
           "balance": 0,
           "mobility": 0
         }
+      },
+      "recovery": {
+        "basis": [
+          {
+            "id": "glutes",
+            "name": "glute max",
+            "load": 4.85
+          },
+          {
+            "id": "hamstrings",
+            "name": "hamstrings",
+            "load": 4.4
+          },
+          {
+            "id": "upper_traps",
+            "name": "upper traps",
+            "load": 4.25
+          },
+          {
+            "id": "front_delts",
+            "name": "front delts",
+            "load": 3.8
+          }
+        ],
+        "items": [
+          {
+            "name": "Figure-four stretch",
+            "type": "stretch",
+            "how": "Lie on your back, cross one ankle over the opposite thigh, and draw the uncrossed leg toward the chest. You should feel this in the back of the crossed-side hip.",
+            "dose": "2 x 30-45s each side",
+            "targets": [
+              "glutes",
+              "glute_med"
+            ]
+          },
+          {
+            "name": "Foam roll glutes",
+            "type": "soft_tissue",
+            "how": "Sit on the roller, cross one ankle over the opposite knee if it feels comfortable, and roll slowly over the back and side of the hip.",
+            "dose": "60-90s each side",
+            "targets": [
+              "glutes",
+              "glute_med"
+            ]
+          },
+          {
+            "name": "Seated forward fold",
+            "type": "stretch",
+            "how": "Sit with the legs long and hinge forward from the hips, reaching toward the feet. Keep the spine long rather than rounding hard through the low back.",
+            "dose": "2 x 30-45s",
+            "targets": [
+              "hamstrings",
+              "erectors"
+            ]
+          },
+          {
+            "name": "Foam roll upper back",
+            "type": "soft_tissue",
+            "how": "Lie with the roller across the upper back, arms crossed or hands behind the head for a little support, and roll from the mid-back to the top of the shoulders. Skip the neck and the low back.",
+            "dose": "1-2 min",
+            "targets": [
+              "rhomboids",
+              "lower_traps",
+              "upper_traps"
+            ]
+          },
+          {
+            "name": "Easy arm circles",
+            "type": "mobility",
+            "how": "Stand tall and make slow, controlled arm circles, starting small and staying comfortable. Reverse direction.",
+            "dose": "10 slow circles each way",
+            "targets": [
+              "front_delts",
+              "side_delts",
+              "rear_delts"
+            ]
+          }
+        ]
       }
     }
   ]
