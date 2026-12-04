@@ -363,6 +363,26 @@ h1 {
   text-transform: uppercase;
 }
 
+.log-btn.is-out { opacity: 0.72; }
+
+.mark {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mark.is-went { color: #9ad7df; }
+.mark.is-missed { color: #d7b56a; }
+
+.missed {
+  margin: 6px 0 0;
+  color: #d7b56a;
+  font-size: 15px;
+}
+
 .log-main { min-width: 0; }
 
 .log-copy {

@@ -115,6 +115,8 @@ const state = {
   scaleMax: 5,
   loadMeta: null,
   range: "14",
+  logAttended: false,
+  loadAttended: true,
 };
 
 const mainEl = document.getElementById("main");
@@ -136,6 +138,14 @@ headingEl.addEventListener("click", (event) => {
   const range = event.target.closest("[data-range]");
   if (range) {
     state.range = range.dataset.range;
+    render();
+    return;
+  }
+  const attend = event.target.closest("[data-attend]");
+  if (attend) {
+    const on = attend.dataset.mode === "yes";
+    if (attend.dataset.attend === "load") state.loadAttended = on;
+    else state.logAttended = on;
     render();
   }
 });
@@ -221,10 +231,14 @@ function currentWorkout() {
   return list[list.length - 1];
 }
 
+function went(workout) {
+  return workout.attended === true;
+}
+
 function windowSessions(list) {
-  if (state.range === "all") return list;
-  const start = addDays(list[list.length - 1].date, -14);
-  return list.filter((workout) => workout.date >= start);
+  const end = list[list.length - 1].date;
+  const span = state.range === "all" ? list : list.filter((workout) => workout.date >= addDays(end, -14));
+  return state.loadAttended ? span.filter(went) : span;
 }
 
 function sumWorked(list) {
@@ -282,13 +296,13 @@ function render() {
 function headingHTML() {
   if (!state.data) return "";
   if (state.view === "log") {
-    return `<p class="kicker">History</p><h1>Sessions</h1>`;
+    return `<p class="kicker">History</p><h1>Sessions</h1>${attendHTML("log")}`;
   }
   if (state.view === "load") {
     const meta = state.loadMeta;
     const count = meta ? meta.count : 0;
     const title = meta && meta.all ? "All time" : "Last 14 days";
-    return `<p class="kicker">${count} session${count === 1 ? "" : "s"}</p><h1>${title}</h1>${rangeHTML()}`;
+    return `<p class="kicker">${count} session${count === 1 ? "" : "s"}</p><h1>${title}</h1>${rangeHTML()}${attendHTML("load")}`;
   }
   const workout = currentWorkout();
   if (!workout) return `<h1>No sessions</h1>`;
@@ -297,11 +311,18 @@ function headingHTML() {
   const back = state.view === "day" ? `<button type="button" class="back" data-back>Sessions</button>` : "";
   const score = scoreText(workout.his_score);
   const systems = systemLine(workout);
-  return `${back}<div class="date-nav"><button type="button" class="step" data-step="-1" aria-label="Previous day"${ends.prev ? "" : " disabled"}>‹</button><div class="date-block"><p class="kicker">${when.weekday}</p><h1>${when.month} ${when.day}</h1></div><button type="button" class="step" data-step="1" aria-label="Next day"${ends.next ? "" : " disabled"}>›</button></div>${score ? `<p class="score">${esc(score)}</p>` : ""}${systems ? `<p class="systems">${esc(systems)}</p>` : ""}`;
+  const missed = workout.attended === false ? `<p class="missed">Missed</p>` : "";
+  return `${back}<div class="date-nav"><button type="button" class="step" data-step="-1" aria-label="Previous day"${ends.prev ? "" : " disabled"}>‹</button><div class="date-block"><p class="kicker">${when.weekday}</p><h1>${when.month} ${when.day}</h1></div><button type="button" class="step" data-step="1" aria-label="Next day"${ends.next ? "" : " disabled"}>›</button></div>${missed}${score ? `<p class="score">${esc(score)}</p>` : ""}${systems ? `<p class="systems">${esc(systems)}</p>` : ""}`;
 }
 
 function rangeHTML() {
   return `<div class="range" role="group" aria-label="Time span"><button type="button" data-range="14" aria-pressed="${state.range === "14" ? "true" : "false"}">14 days</button><button type="button" data-range="all" aria-pressed="${state.range === "all" ? "true" : "false"}">All time</button></div>`;
+}
+
+function attendHTML(which) {
+  const on = which === "load" ? state.loadAttended : state.logAttended;
+  const allLabel = which === "load" ? "All days" : "All";
+  return `<div class="range" role="group" aria-label="Attendance"><button type="button" data-attend="${which}" data-mode="yes" aria-pressed="${on ? "true" : "false"}">Attended</button><button type="button" data-attend="${which}" data-mode="no" aria-pressed="${on ? "false" : "true"}">${allLabel}</button></div>`;
 }
 
 function shiftDay(delta) {
@@ -324,7 +345,10 @@ function mainHTML() {
   if (state.error && !state.data) return `<p class="status">The log didn’t load. Open the app again when you have a signal.</p>`;
   if (!state.data) return `<p class="status">Loading</p>`;
   if (state.view === "log") return logHTML();
-  if (state.view === "load") return `${bodyBlock()}${rankHTML()}`;
+  if (state.view === "load") {
+    if (state.loadMeta && state.loadMeta.count === 0) return `<p class="status">No attended sessions in this span.</p>`;
+    return `${bodyBlock()}${rankHTML()}`;
+  }
   const workout = currentWorkout();
   if (!workout) return `<p class="status">No sessions yet.</p>`;
   return `${bodyBlock()}${movesHTML(workout)}${scoredHTML(workout)}${recoveryHTML(workout)}${notesHTML(workout)}`;
@@ -440,7 +464,7 @@ function rankHTML() {
 }
 
 function laggingHTML(ranked, max) {
-  const list = sessions();
+  const list = state.loadAttended ? sessions().filter(went) : sessions();
   let title = "Quiet lately";
   let rows = [];
   if (state.range === "all") {
@@ -451,7 +475,8 @@ function laggingHTML(ranked, max) {
       .reverse()
       .map((group) => ({ name: group.name, note: fmt(group.value) }));
   } else {
-    const start = addDays(list[list.length - 1].date, -14);
+    const end = sessions()[sessions().length - 1].date;
+    const start = addDays(end, -14);
     const names = Object.fromEntries((state.data.groups || []).map((group) => [group.id, group.name]));
     rows = Object.entries(names)
       .map(([id, name]) => {
@@ -485,7 +510,11 @@ function lastHit(list, id) {
 }
 
 function logHTML() {
-  const list = sessions().slice().reverse();
+  const list = sessions()
+    .slice()
+    .reverse()
+    .filter((workout) => !state.logAttended || went(workout));
+  if (!list.length) return `<p class="status">No attended sessions in the log.</p>`;
   return list
     .map((workout, index) => {
       const when = parts(workout.date);
@@ -494,7 +523,9 @@ function logHTML() {
       const gapHTML = gap > 4 ? `<p class="gap">${gap} days since ${parts(older.date).month} ${parts(older.date).day}</p>` : "";
       const marks = dayIcons(workout);
       const preview = scoredPreview(workout);
-      return `<div class="entry"><button type="button" class="log-btn" data-date="${workout.date}"><div class="log-date"><span>${when.weekday.slice(0, 3)}</span><strong>${when.month} ${when.day}</strong></div><div class="log-main">${marks.length ? `<span class="icos">${marks.map(icon).join("")}</span>` : ""}<p class="log-copy">${esc(preview)}</p></div></button>${gapHTML}</div>`;
+      const missed = workout.attended === false;
+      const mark = state.logAttended ? "" : `<em class="mark ${missed ? "is-missed" : "is-went"}">${missed ? "Missed" : "Went"}</em>`;
+      return `<div class="entry"><button type="button" class="log-btn${missed ? " is-out" : ""}" data-date="${workout.date}"><div class="log-date"><span>${when.weekday.slice(0, 3)}</span><strong>${when.month} ${when.day}</strong>${mark}</div><div class="log-main">${marks.length ? `<span class="icos">${marks.map(icon).join("")}</span>` : ""}<p class="log-copy">${esc(preview)}</p></div></button>${gapHTML}</div>`;
     })
     .join("");
 }
