@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:12:01-06:00",
+  "generated_at": "2026-12-11T09:20:15-06:00",
   "scoring_version": 2,
   "feed_schema": 2,
   "muscles": [
@@ -7786,7 +7786,7 @@
     },
     {
       "date": "2026-12-07",
-      "attended": false,
+      "attended": true,
       "sections": [
         {
           "name": "Warm-Up",
@@ -8882,6 +8882,382 @@
               "hamstrings",
               "gastrocnemius",
               "soleus"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "attended": false,
+      "sections": [
+        {
+          "name": "Warm-Up",
+          "tag": "NO SCORE",
+          "text": "GENERAL WARM UP (5:00)\n2 Rounds\n- 10 Band Pull Aparts\n- 10 Banded Upright Rows\n- 10 Arm Haulers\n- 5 Ring Rows with 0:02 Pause at Rings\n\nMOBILITY / ACTIVATION (3:00)\n- 10/10 Single Arm Banded Dante Rows\n- 12-15 Banded Lat Push Downs\n\nSPECIFIC WARM UP A (8:00)\nPull up\n- 0:10 Hanging Hollow Hold\n- 0:10 Hanging Superman Hold\n- 2 x 3 Beat Swings + 3 Kip Swings\n- 2 x 5 Half Pull ups\n- 1-2 x 3-5 Pull ups"
+        },
+        {
+          "name": "A. PULL UPS",
+          "tag": "COMMENT ONLY",
+          "text": "NOTES\nEvery 2:00 x 6\n5-10 Pull ups\n\nRX+ Butterfly Pull ups"
+        },
+        {
+          "name": "SPECIFIC WARM UP B",
+          "tag": "NO SCORE",
+          "text": "Ab Mat Sit-ups\n- 7-10 Sit-ups\n\nPush ups\n- 5 Tempo Knee Push ups @ 2.1.X.1\n- 5-7 Push ups\n\nRussian Kettlebell Swing\n- 5 Kettlebell Deadlifts\n- 5 Kettlebell Hip Pops\n- 5 Russian Kettlebell Swings"
+        },
+        {
+          "name": "B. METCON",
+          "tag": "TIME",
+          "text": "NOTES\nEvery 3:00 x 5\n15 Push up\n20 Russian Kettlebell Swings @ 53/35\n25 Ab Mat Sit-ups"
+        },
+        {
+          "name": "ACCESSORY / EXTRA",
+          "tag": "COMMENT ONLY",
+          "text": "NOTES\n3 Sets\n6 Heavy Dumbbell Flies\n12 Band Push Downs"
+        }
+      ],
+      "movements": [
+        "NOTE",
+        "Pull Up",
+        "Push Up",
+        "Russian Kettlebell Swing",
+        "Ab Mat Sit-up",
+        "Dumbbell Fly",
+        "Band Push Down"
+      ],
+      "his_score": null,
+      "muscles": {
+        "core": {
+          "worked": {
+            "neck": 0,
+            "upper_traps": 0.6,
+            "rhomboids": 1.55,
+            "lower_traps": 1.55,
+            "front_delts": 1.6,
+            "side_delts": 0.45,
+            "rear_delts": 1.4,
+            "rotator_cuff": 0.6,
+            "teres_major": 2.2,
+            "upper_chest": 1.3,
+            "lower_chest": 1.3,
+            "serratus": 0.65,
+            "biceps": 1.6,
+            "triceps": 1.45,
+            "forearm_flexors": 1.9,
+            "forearm_extensors": 0,
+            "lats": 2.35,
+            "erectors": 0.95,
+            "abs": 2.7,
+            "obliques": 0,
+            "hip_flexors": 0.95,
+            "glutes": 1.6,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0.3,
+            "vastus": 0.8,
+            "hamstrings": 1.6,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 0.3,
+            "lower_chest": 0.3,
+            "serratus": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          }
+        },
+        "accessory": {
+          "worked": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0.5,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 1.0,
+            "lower_chest": 1.0,
+            "serratus": 0,
+            "biceps": 0.5,
+            "triceps": 1.0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 1.0,
+            "lower_chest": 1.0,
+            "serratus": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          }
+        }
+      },
+      "groups": {
+        "core": {
+          "worked": {
+            "neck_traps": 0.6,
+            "front_delts": 1.6,
+            "side_delts": 0.45,
+            "rear_delts": 1.4,
+            "chest": 1.3,
+            "biceps": 1.6,
+            "triceps": 1.45,
+            "forearms_grip": 1.9,
+            "lats": 2.35,
+            "upper_back": 2.35,
+            "lower_back": 0.95,
+            "abs": 2.7,
+            "obliques": 0,
+            "hip_flexors": 0.95,
+            "glutes": 1.6,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 1.1,
+            "hamstrings": 1.6,
+            "calves": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 0.3,
+            "biceps": 0,
+            "triceps": 0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          }
+        },
+        "accessory": {
+          "worked": {
+            "neck_traps": 0,
+            "front_delts": 0.5,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 1.0,
+            "biceps": 0.5,
+            "triceps": 1.0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 1.0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          }
+        }
+      },
+      "systems": {
+        "core": {
+          "cardio": 1.0,
+          "anaerobic": 1.0,
+          "power": 1.3,
+          "coordination": 1.3,
+          "balance": 0.3,
+          "mobility": 0.6
+        },
+        "accessory": {
+          "cardio": 0,
+          "anaerobic": 0,
+          "power": 0,
+          "coordination": 0,
+          "balance": 0,
+          "mobility": 0
+        }
+      },
+      "recovery": {
+        "basis": [
+          {
+            "id": "abs",
+            "name": "abs (rectus abdominis)",
+            "load": 2.7
+          },
+          {
+            "id": "lats",
+            "name": "lats",
+            "load": 2.35
+          },
+          {
+            "id": "teres_major",
+            "name": "teres major",
+            "load": 2.2
+          },
+          {
+            "id": "forearm_flexors",
+            "name": "forearm flexors / grip",
+            "load": 1.9
+          }
+        ],
+        "items": [
+          {
+            "name": "Child's pose",
+            "type": "stretch",
+            "how": "Sit back toward the heels, walk the hands forward, and let the chest settle toward the floor. To bias one side, walk both hands slightly to the opposite side.",
+            "dose": "2 x 30-45s",
+            "targets": [
+              "lats",
+              "erectors",
+              "teres_major",
+              "obliques"
+            ]
+          },
+          {
+            "name": "Foam roll lats",
+            "type": "soft_tissue",
+            "how": "Lie on your side with the roller in the armpit area and the arm overhead. Slowly roll along the side of the upper back, staying off the low back and the shoulder joint itself.",
+            "dose": "60-90s each side",
+            "targets": [
+              "lats",
+              "teres_major"
+            ]
+          },
+          {
+            "name": "Cat-cow",
+            "type": "mobility",
+            "how": "On hands and knees, slowly round the spine toward the ceiling, then ease the chest and tailbone the other way. Move with the breath and stay in a comfortable range.",
+            "dose": "8-10 slow rounds",
+            "targets": [
+              "erectors",
+              "abs",
+              "rhomboids",
+              "obliques"
+            ]
+          },
+          {
+            "name": "Wrist flexor stretch",
+            "type": "stretch",
+            "how": "With the elbow straight and the palm up, use the other hand to gently ease the fingers down and back.",
+            "dose": "2 x 30s each side",
+            "targets": [
+              "forearm_flexors"
+            ]
+          },
+          {
+            "name": "Easy swim or water walk",
+            "type": "light_cardio",
+            "how": "Swim or walk in water at an easy effort, or use a relaxed stroke you already know. Keep the shoulders comfortable and skip anything that feels like work.",
+            "dose": "5-10 min easy",
+            "targets": [
+              "lats",
+              "front_delts",
+              "side_delts",
+              "rear_delts",
+              "upper_chest",
+              "triceps",
+              "serratus",
+              "biceps"
             ]
           }
         ]
