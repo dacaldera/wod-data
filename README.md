@@ -1,8 +1,8 @@
 # wod-data
 
-An anonymized JSON feed of completed workout days and estimated muscle-group load. The files in this repository do not include a person's name, a gym or program name, class times, or a source portal.
+An anonymized JSON feed of posted workout days, estimated muscle-group load, and recovery ideas. The files in this repository do not include a person's name, a gym or program name, class times, or a source portal.
 
-[`workouts.json`](./workouts.json) is regenerated on weeknights (America/Chicago) when a new weekday workout has been posted. From 2026-12-03 on, that includes days with no check-in yet. Nights without a new posted day leave the file unchanged.
+[`workouts.json`](./workouts.json) is regenerated Monday to Friday in the early evening (America/Chicago), the same day the workout is posted. Each weekday's posted workout is logged. The feed does not track check-ins or attendance. Days without a new posted workout leave the file unchanged.
 
 ## Fetch
 
@@ -28,25 +28,24 @@ Top-level keys:
 | --- | --- |
 | `generated_at` | ISO-8601 timestamp of the scoring snapshot that produced this file. Stable for a given source snapshot, so a no-op re-export does not change the file. |
 | `scoring_version` | Integer taxonomy / scoring version. |
-| `feed_schema` | Integer feed shape. `2` adds `attended` and includes unattended weekdays from 2026-12-03 on. |
+| `feed_schema` | Integer feed shape. `3` removes the `attended` field; `2` had added it. |
 | `muscles` | 30 muscles, each `{ "id", "name" }`. |
 | `groups` | 21 rollup groups, each `{ "id", "name" }`. |
 | `systems` | Training systems, each `{ "id", "name" }`. |
-| `workouts` | One object per logged day, oldest first. From 2026-12-03 this includes weekdays with no check-in yet. |
+| `workouts` | One object per logged (posted) weekday, oldest first. |
 
 Each workout object:
 
 | key | meaning |
 | --- | --- |
 | `date` | `YYYY-MM-DD` |
-| `attended` | `true` if a check-in exists for that date, otherwise `false`. Pre-2026-12-03 days are all `true`. A later check-in flips the flag to `true` on the next feed refresh. |
 | `sections` | `{ "name", "tag", "text" }` as posted for that day |
 | `movements` | Movement names listed for the day |
 | `his_score` | Logged score, or `null` if none |
 | `muscles` | `{ core, accessory }` × `{ worked, stretched }` maps of muscle id → load |
 | `groups` | Same shape for the 21 rollup groups |
 | `systems` | `{ core, accessory }` maps of system id → load |
-| `recovery` | For dates on or after 2026-11-30: `{ basis, items }` with a few general recovery ideas for the muscles just worked, including unattended days. Earlier dates are `null`. These are optional wind-downs, not medical advice. |
+| `recovery` | For dates on or after 2026-11-30: `{ basis, items }` with a few general recovery ideas for the muscles just worked. Earlier dates are `null`. These are optional wind-downs, not medical advice. |
 
 `recovery.basis` is the day's top 4 muscles by core worked load (accessory work is left out, because those pieces are only done sometimes), each `{ "id", "name", "load" }`. `recovery.items` is 3-5 library entries, no duplicates, chosen to cover those muscles, with at least one stretch and one soft-tissue or easy-cardio option when possible. Each item is `{ "name", "type", "how", "dose", "targets" }`. `type` is one of `stretch`, `soft_tissue`, `light_cardio`, `mobility`.
 
