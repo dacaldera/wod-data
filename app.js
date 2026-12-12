@@ -4,9 +4,7 @@ const SCORED = new Set(["TIME", "WEIGHT", "REPS", "ROUNDS/REPS"]);
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const GRAY = [92, 92, 92];
-const YELLOW = [226, 193, 74];
-const RED = [226, 59, 47];
+const HEAT_HUE = 16;
 
 const SYSTEM_LABEL = {
   cardio: "Cardio",
@@ -104,6 +102,14 @@ const BACK_MAP = {
   calves: ["gastrocnemius", "soleus"],
 };
 
+function savedSex() {
+  try {
+    return localStorage.getItem("wod-sex") === "female" ? "female" : "male";
+  } catch (error) {
+    return "male";
+  }
+}
+
 const state = {
   data: null,
   error: false,
@@ -115,8 +121,7 @@ const state = {
   scaleMax: 5,
   loadMeta: null,
   range: "14",
-  logAttended: false,
-  loadAttended: true,
+  sex: savedSex(),
 };
 
 const mainEl = document.getElementById("main");
@@ -137,20 +142,24 @@ headingEl.addEventListener("click", (event) => {
   }
   const range = event.target.closest("[data-range]");
   if (range) {
-    state.range = range.dataset.range;
-    render();
-    return;
-  }
-  const attend = event.target.closest("[data-attend]");
-  if (attend) {
-    const on = attend.dataset.mode === "yes";
-    if (attend.dataset.attend === "load") state.loadAttended = on;
-    else state.logAttended = on;
+    state.range = range.dataset.range === "30" ? "30" : "14";
     render();
   }
 });
 
 mainEl.addEventListener("click", (event) => {
+  const sex = event.target.closest("[data-sex]");
+  if (sex) {
+    const next = sex.dataset.sex === "female" ? "female" : "male";
+    if (state.sex !== next) {
+      state.sex = next;
+      try {
+        localStorage.setItem("wod-sex", next);
+      } catch (error) {}
+      render();
+    }
+    return;
+  }
   const muscle = event.target.closest("[data-muscle]");
   if (muscle) {
     state.selected = `${muscle.dataset.side}:${muscle.dataset.muscle}`;
@@ -168,6 +177,13 @@ mainEl.addEventListener("click", (event) => {
 window.addEventListener("popstate", () => {
   applyRoute();
   render();
+});
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-muscle]")) return;
+  if (!state.selected) return;
+  state.selected = null;
+  paintSelection();
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -231,14 +247,12 @@ function currentWorkout() {
   return list[list.length - 1];
 }
 
-function went(workout) {
-  return workout.attended === true;
+function spanCount() {
+  return state.range === "30" ? 30 : 14;
 }
 
 function windowSessions(list) {
-  const end = list[list.length - 1].date;
-  const span = state.range === "all" ? list : list.filter((workout) => workout.date >= addDays(end, -14));
-  return state.loadAttended ? span.filter(went) : span;
+  return list.slice(Math.max(0, list.length - spanCount()));
 }
 
 function sumWorked(list) {
@@ -271,7 +285,7 @@ function prepare() {
   if (!list.length) return;
   if (state.view === "load") {
     const pack = windowSessions(list);
-    state.loadMeta = { count: pack.length, all: state.range === "all" };
+    state.loadMeta = { count: pack.length, sessions: spanCount() };
     state.loads = sumWorked(pack);
     state.groupLoads = sumGroups(pack);
     const max = Math.max(0, ...Object.values(state.loads));
@@ -294,35 +308,28 @@ function render() {
 }
 
 function headingHTML() {
-  if (!state.data) return "";
+  const gather = state.view === "today" ? `<p class="gather">New workouts are added Monday through Friday, early evening Central time.</p>` : "";
+  if (!state.data) return gather;
   if (state.view === "log") {
-    return `<p class="kicker">History</p><h1>Sessions</h1>${attendHTML("log")}`;
+    return `<p class="kicker">History</p><h1>Sessions</h1>`;
   }
   if (state.view === "load") {
-    const meta = state.loadMeta;
-    const count = meta ? meta.count : 0;
-    const title = meta && meta.all ? "All time" : "Last 14 days";
-    return `<p class="kicker">${count} session${count === 1 ? "" : "s"}</p><h1>${title}</h1>${rangeHTML()}${attendHTML("load")}`;
+    const sessions = state.loadMeta ? state.loadMeta.sessions : spanCount();
+    return `<p class="kicker">Running total</p><h1>Last ${sessions} sessions</h1>${rangeHTML()}`;
   }
   const workout = currentWorkout();
-  if (!workout) return `<h1>No sessions</h1>`;
+  if (!workout) return `${gather}<h1>No sessions</h1>`;
   const when = parts(workout.date);
   const ends = dayEnds(workout);
   const back = state.view === "day" ? `<button type="button" class="back" data-back>Sessions</button>` : "";
   const score = scoreText(workout.his_score);
   const systems = systemLine(workout);
-  const missed = workout.attended === false ? `<p class="missed">Missed</p>` : "";
-  return `${back}<div class="date-nav"><button type="button" class="step" data-step="-1" aria-label="Previous day"${ends.prev ? "" : " disabled"}>‹</button><div class="date-block"><p class="kicker">${when.weekday}</p><h1>${when.month} ${when.day}</h1></div><button type="button" class="step" data-step="1" aria-label="Next day"${ends.next ? "" : " disabled"}>›</button></div>${missed}${score ? `<p class="score">${esc(score)}</p>` : ""}${systems ? `<p class="systems">${esc(systems)}</p>` : ""}`;
+  return `${gather}${back}<div class="date-nav"><button type="button" class="step" data-step="-1" aria-label="Previous day"${ends.prev ? "" : " disabled"}>‹</button><div class="date-block"><p class="kicker">${when.weekday}</p><h1>${when.month} ${when.day}</h1></div><button type="button" class="step" data-step="1" aria-label="Next day"${ends.next ? "" : " disabled"}>›</button></div>${score ? `<p class="score">${esc(score)}</p>` : ""}${systems ? `<p class="systems">${esc(systems)}</p>` : ""}`;
 }
 
 function rangeHTML() {
-  return `<div class="range" role="group" aria-label="Time span"><button type="button" data-range="14" aria-pressed="${state.range === "14" ? "true" : "false"}">14 days</button><button type="button" data-range="all" aria-pressed="${state.range === "all" ? "true" : "false"}">All time</button></div>`;
-}
-
-function attendHTML(which) {
-  const on = which === "load" ? state.loadAttended : state.logAttended;
-  const allLabel = which === "load" ? "All days" : "All";
-  return `<div class="range" role="group" aria-label="Attendance"><button type="button" data-attend="${which}" data-mode="yes" aria-pressed="${on ? "true" : "false"}">Attended</button><button type="button" data-attend="${which}" data-mode="no" aria-pressed="${on ? "false" : "true"}">${allLabel}</button></div>`;
+  const thirty = state.range === "30";
+  return `<div class="range" role="group" aria-label="Recorded sessions"><button type="button" data-range="14" aria-pressed="${thirty ? "false" : "true"}">14 sessions</button><button type="button" data-range="30" aria-pressed="${thirty ? "true" : "false"}">30 sessions</button></div>`;
 }
 
 function shiftDay(delta) {
@@ -346,23 +353,39 @@ function mainHTML() {
   if (!state.data) return `<p class="status">Loading</p>`;
   if (state.view === "log") return logHTML();
   if (state.view === "load") {
-    if (state.loadMeta && state.loadMeta.count === 0) return `<p class="status">No attended sessions in this span.</p>`;
-    return `${bodyBlock()}${rankHTML()}`;
+    if (state.loadMeta && state.loadMeta.count === 0) return `<p class="status">No sessions in the log.</p>`;
+    return `${bodyBlock()}${noteHTML("Each total adds a muscle’s daily load across these recorded sessions. Main work counts as 1, a warm-up as 0.3, and a primer as 0.15.")}${rankHTML()}`;
   }
   const workout = currentWorkout();
   if (!workout) return `<p class="status">No sessions yet.</p>`;
-  return `${bodyBlock()}${movesHTML(workout)}${scoredHTML(workout)}${recoveryHTML(workout)}${notesHTML(workout)}`;
+  return `${bodyBlock()}${noteHTML("A muscle’s number is a load score, not pounds or reps. Main work counts as 1, a warm-up as 0.3, and a primer as 0.15, added up wherever that muscle is used.")}${movesHTML(workout)}${scoredHTML(workout)}${recoveryHTML(workout)}${notesHTML(workout)}`;
+}
+
+function noteHTML(text) {
+  return `<p class="note">${esc(text)}</p>`;
 }
 
 function bodyBlock() {
-  return `<div class="bodies">${figure("front")}${figure("back")}</div><p class="caption" id="caption">${captionHTML()}</p><div class="key" aria-hidden="true"><span>Less</span><i></i><span>More</span></div>`;
+  const sex = state.view === "load" ? "" : sexHTML();
+  return `${sex}<div class="bodies">${figure("front")}${figure("back")}</div><p class="caption" id="caption">${captionHTML()}</p><div class="key" aria-hidden="true"><span>Less</span><i></i><span>More</span></div>`;
+}
+
+function sexHTML() {
+  const female = state.sex === "female";
+  return `<div class="range sex" role="group" aria-label="Body"><button type="button" data-sex="male" aria-pressed="${female ? "false" : "true"}">Male</button><button type="button" data-sex="female" aria-pressed="${female ? "true" : "false"}">Female</button></div>`;
+}
+
+function anatomyModel() {
+  if (state.sex === "female" && window.ANATOMY_FEMALE) return window.ANATOMY_FEMALE;
+  return window.ANATOMY;
 }
 
 function figure(side) {
-  const parts = (window.ANATOMY && window.ANATOMY[side]) || [];
+  const model = anatomyModel();
+  const parts = (model && model[side]) || [];
   const map = side === "back" ? BACK_MAP : FRONT_MAP;
   const label = side === "front" ? "Front" : "Back";
-  const viewBox = side === "front" ? "0 0 724 1448" : "724 0 724 1448";
+  const viewBox = (model && model.viewBox && model.viewBox[side]) || (side === "front" ? "0 0 724 1448" : "724 0 724 1448");
   const paths = parts
     .map((part) => part.paths.map((d) => regionPath(side, part.slug, d, map)).join(""))
     .join("");
@@ -460,33 +483,23 @@ function rankHTML() {
       return `<div class="bar-row"><span class="bar-name">${esc(group.name)}</span><span class="track"><i style="width:${width}%"></i></span><b>${fmt(group.value)}</b></div>`;
     })
     .join("");
-  return `<section class="ranks"><h2>Muscle rank</h2>${bars}</section>${laggingHTML(ranked, max)}`;
+  return `<section class="ranks"><h2>Muscle rank</h2>${bars}</section>${laggingHTML()}`;
 }
 
-function laggingHTML(ranked, max) {
-  const list = state.loadAttended ? sessions().filter(went) : sessions();
-  let title = "Quiet lately";
-  let rows = [];
-  if (state.range === "all") {
-    title = "Lightest overall";
-    rows = ranked
-      .filter((group) => group.value < max * 0.25)
-      .slice()
-      .reverse()
-      .map((group) => ({ name: group.name, note: fmt(group.value) }));
-  } else {
-    const end = sessions()[sessions().length - 1].date;
-    const start = addDays(end, -14);
-    const names = Object.fromEntries((state.data.groups || []).map((group) => [group.id, group.name]));
-    rows = Object.entries(names)
-      .map(([id, name]) => {
-        const since = lastHit(list, id);
-        const note = since ? parts(since).month + " " + parts(since).day : "Not in the log";
-        return { name, note, since: since || "" };
-      })
-      .filter((row) => !row.since || row.since < start)
-      .sort((a, b) => (a.since < b.since ? -1 : a.since > b.since ? 1 : 0));
-  }
+function laggingHTML() {
+  const list = sessions();
+  const pack = windowSessions(list);
+  const title = "Quiet lately";
+  const start = pack.length ? pack[0].date : "";
+  const names = Object.fromEntries((state.data.groups || []).map((group) => [group.id, group.name]));
+  const rows = Object.entries(names)
+    .map(([id, name]) => {
+      const since = lastHit(list, id);
+      const note = since ? parts(since).month + " " + parts(since).day : "Not in the log";
+      return { name, note, since: since || "" };
+    })
+    .filter((row) => !row.since || row.since < start)
+    .sort((a, b) => (a.since < b.since ? -1 : a.since > b.since ? 1 : 0));
   if (!rows.length) return `<section class="lag"><h2>${title}</h2><p class="quiet-note">Nothing sitting out.</p></section>`;
   const items = rows
     .map((row) => `<li><span>${esc(row.name)}</span><em>${esc(row.note)}</em></li>`)
@@ -510,11 +523,8 @@ function lastHit(list, id) {
 }
 
 function logHTML() {
-  const list = sessions()
-    .slice()
-    .reverse()
-    .filter((workout) => !state.logAttended || went(workout));
-  if (!list.length) return `<p class="status">No attended sessions in the log.</p>`;
+  const list = sessions().slice().reverse();
+  if (!list.length) return `<p class="status">No sessions in the log.</p>`;
   return list
     .map((workout, index) => {
       const when = parts(workout.date);
@@ -523,9 +533,7 @@ function logHTML() {
       const gapHTML = gap > 4 ? `<p class="gap">${gap} days since ${parts(older.date).month} ${parts(older.date).day}</p>` : "";
       const marks = dayIcons(workout);
       const preview = scoredPreview(workout);
-      const missed = workout.attended === false;
-      const mark = state.logAttended ? "" : `<em class="mark ${missed ? "is-missed" : "is-went"}">${missed ? "Missed" : "Went"}</em>`;
-      return `<div class="entry"><button type="button" class="log-btn${missed ? " is-out" : ""}" data-date="${workout.date}"><div class="log-date"><span>${when.weekday.slice(0, 3)}</span><strong>${when.month} ${when.day}</strong>${mark}</div><div class="log-main">${marks.length ? `<span class="icos">${marks.map(icon).join("")}</span>` : ""}<p class="log-copy">${esc(preview)}</p></div></button>${gapHTML}</div>`;
+      return `<div class="entry"><button type="button" class="log-btn" data-date="${workout.date}"><div class="log-date"><span>${when.weekday.slice(0, 3)}</span><strong>${when.month} ${when.day}</strong></div><div class="log-main">${marks.length ? `<span class="icos">${marks.map(icon).join("")}</span>` : ""}<p class="log-copy">${esc(preview)}</p></div></button>${gapHTML}</div>`;
     })
     .join("");
 }
@@ -597,14 +605,11 @@ function icon(name) {
 
 function heat(value, scaleMax) {
   const t = Math.max(0, Math.min(1, (Number(value) || 0) / scaleMax));
-  if (t <= 0) return "rgb(92,92,92)";
-  if (t < 0.4) return mix(GRAY, YELLOW, t / 0.4);
-  return mix(YELLOW, RED, (t - 0.4) / 0.6);
-}
-
-function mix(a, b, t) {
-  const channels = a.map((channel, index) => Math.round(channel + (b[index] - channel) * t));
-  return `rgb(${channels.join(",")})`;
+  if (t <= 0) return "rgb(92, 92, 92)";
+  const u = Math.sqrt(t);
+  const saturation = 70 + u * 30;
+  const lightness = 38 + u * 36;
+  return `hsl(${HEAT_HUE}, ${saturation.toFixed(1)}%, ${lightness.toFixed(1)}%)`;
 }
 
 function scoreText(score) {

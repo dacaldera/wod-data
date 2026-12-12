@@ -1,9 +1,10 @@
-const CACHE = "crossfit-v2";
+const CACHE = "crossfit-v5";
 const DATA = "https://dacaldera.github.io/wod-data/workouts.json";
 const SHELL = [
   "./index.html",
   "./styles.css",
   "./anatomy.js",
+  "./anatomy-female.js",
   "./app.js",
   "./manifest.webmanifest",
   "./icon-180.png",

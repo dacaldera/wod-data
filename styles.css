@@ -110,6 +110,27 @@ button {
   color: var(--ink);
 }
 
+.sex {
+  margin: 8px 16px 0;
+}
+
+.gather {
+  margin: 2px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.note {
+  margin: 4px 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .kicker, .systems {
   margin: 0;
   color: var(--muted);
@@ -153,6 +174,7 @@ h1 {
 .bodies {
   display: flex;
   justify-content: center;
+  align-items: flex-end;
   gap: 2px;
   padding: 8px 10px 0;
 }
@@ -160,8 +182,8 @@ h1 {
 .bodies figure { margin: 0; }
 
 .bodies svg {
-  width: min(44vw, 200px);
-  height: auto;
+  width: auto;
+  height: min(78vw, 360px);
   display: block;
 }
 
@@ -216,7 +238,7 @@ h1 {
   width: 104px;
   height: 8px;
   border-radius: 99px;
-  background: linear-gradient(90deg, #5c5c5c 0%, #e2c14a 40%, #e23b2f 100%);
+  background: linear-gradient(90deg, #5c5c5c 0%, hsl(16, 78.5%, 48.2%) 8%, hsl(16, 85%, 56%) 25%, hsl(16, 91.2%, 63.5%) 50%, hsl(16, 96%, 69.2%) 75%, hsl(16, 100%, 74%) 100%);
 }
 
 .moves {
@@ -363,26 +385,6 @@ h1 {
   text-transform: uppercase;
 }
 
-.log-btn.is-out { opacity: 0.72; }
-
-.mark {
-  display: block;
-  margin-top: 4px;
-  font-style: normal;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.mark.is-went { color: #9ad7df; }
-.mark.is-missed { color: #d7b56a; }
-
-.missed {
-  margin: 6px 0 0;
-  color: #d7b56a;
-  font-size: 15px;
-}
-
 .log-main { min-width: 0; }
 
 .log-copy {
@@ -445,7 +447,7 @@ h1 {
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: linear-gradient(90deg, #e2c14a, #e23b2f);
+  background: linear-gradient(90deg, hsl(16, 85%, 56%), hsl(16, 100%, 74%));
 }
 
 .lag ul { list-style: none; margin: 0; padding: 0; }
