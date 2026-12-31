@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T18:43:35-06:00",
+  "generated_at": "2026-12-30T18:35:40-06:00",
   "scoring_version": 2,
   "feed_schema": 3,
   "muscles": [
@@ -10755,28 +10755,28 @@
             "upper_traps": 2.775,
             "rhomboids": 1.4,
             "lower_traps": 1.4,
-            "front_delts": 2.925,
+            "front_delts": 3.075,
             "side_delts": 1.025,
             "rear_delts": 0.15,
             "rotator_cuff": 0,
             "teres_major": 0,
             "upper_chest": 2.325,
             "lower_chest": 1.45,
-            "serratus": 1.45,
+            "serratus": 1.6,
             "biceps": 0,
             "triceps": 2.625,
             "forearm_flexors": 0.95,
             "forearm_extensors": 0,
             "lats": 0,
             "erectors": 0.8,
-            "abs": 3.0,
+            "abs": 3.3,
             "obliques": 0,
-            "hip_flexors": 0.725,
+            "hip_flexors": 1.025,
             "glutes": 5.125,
             "glute_med": 0,
             "adductors": 1.1,
-            "rectus_femoris": 2.125,
-            "vastus": 4.975,
+            "rectus_femoris": 2.275,
+            "vastus": 5.125,
             "hamstrings": 2.925,
             "gastrocnemius": 1.975,
             "soleus": 1.975,
@@ -10886,7 +10886,7 @@
         "core": {
           "worked": {
             "neck_traps": 2.775,
-            "front_delts": 2.925,
+            "front_delts": 3.075,
             "side_delts": 1.025,
             "rear_delts": 0.15,
             "chest": 2.325,
@@ -10894,15 +10894,15 @@
             "triceps": 2.625,
             "forearms_grip": 0.95,
             "lats": 0,
-            "upper_back": 2.7,
+            "upper_back": 2.85,
             "lower_back": 0.8,
-            "abs": 3.0,
+            "abs": 3.3,
             "obliques": 0,
-            "hip_flexors": 0.725,
+            "hip_flexors": 1.025,
             "glutes": 5.125,
             "adductors": 1.1,
             "abductors": 0,
-            "quads": 4.975,
+            "quads": 5.125,
             "hamstrings": 2.925,
             "calves": 1.975,
             "tibialis": 0
@@ -11008,28 +11008,29 @@
           {
             "id": "vastus",
             "name": "vastus (lateralis / medialis)",
-            "load": 4.975
+            "load": 5.125
           },
           {
             "id": "abs",
             "name": "abs (rectus abdominis)",
-            "load": 3.0
+            "load": 3.3
           },
           {
             "id": "front_delts",
             "name": "front delts",
-            "load": 2.925
+            "load": 3.075
           }
         ],
         "items": [
           {
-            "name": "Figure-four stretch",
+            "name": "Couch stretch",
             "type": "stretch",
-            "how": "Lie on your back, cross one ankle over the opposite thigh, and draw the uncrossed leg toward the chest. You should feel this in the back of the crossed-side hip.",
+            "how": "Kneel in front of a couch or wall. Tuck one foot up the support so the shin is roughly vertical, and step the other foot forward into a lunge. Keep the ribcage tall and gently tuck the pelvis until the front of the back hip and thigh feels a stretch.",
             "dose": "2 x 30-45s each side",
             "targets": [
-              "glutes",
-              "glute_med"
+              "hip_flexors",
+              "rectus_femoris",
+              "vastus"
             ]
           },
           {
@@ -11040,17 +11041,6 @@
             "targets": [
               "glutes",
               "glute_med"
-            ]
-          },
-          {
-            "name": "Couch stretch",
-            "type": "stretch",
-            "how": "Kneel in front of a couch or wall. Tuck one foot up the support so the shin is roughly vertical, and step the other foot forward into a lunge. Keep the ribcage tall and gently tuck the pelvis until the front of the back hip and thigh feels a stretch.",
-            "dose": "2 x 30-45s each side",
-            "targets": [
-              "hip_flexors",
-              "rectus_femoris",
-              "vastus"
             ]
           },
           {
@@ -11066,14 +11056,28 @@
             ]
           },
           {
-            "name": "Easy arm circles",
-            "type": "mobility",
-            "how": "Stand tall and make slow, controlled arm circles, starting small and staying comfortable. Reverse direction.",
-            "dose": "10 slow circles each way",
+            "name": "Doorway pec stretch",
+            "type": "stretch",
+            "how": "Stand in a doorway with the forearm on the frame and the elbow about shoulder height (or a little lower). Step the same-side foot forward and turn the chest away until you feel a stretch across the chest and the front of the shoulder.",
+            "dose": "2 x 30s each side",
             "targets": [
-              "front_delts",
-              "side_delts",
-              "rear_delts"
+              "upper_chest",
+              "lower_chest",
+              "front_delts"
+            ]
+          },
+          {
+            "name": "Easy bike",
+            "type": "light_cardio",
+            "how": "Ride a bike or an easy air bike at a low effort, light resistance, and a comfortable cadence. This is a wind-down, not a workout.",
+            "dose": "5-10 min easy",
+            "targets": [
+              "vastus",
+              "rectus_femoris",
+              "glutes",
+              "hamstrings",
+              "gastrocnemius",
+              "soleus"
             ]
           }
         ]
@@ -14012,6 +14016,374 @@
               "triceps",
               "serratus",
               "biceps"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "sections": [
+        {
+          "name": "Warm-Up",
+          "tag": "NO SCORE",
+          "text": "GENERAL WARM UP (5:00)\n2 Rounds\n30 Mountain Climbers\n5/5 Split Squats\n5 Burpees\n10 Ring Rows\n\nMOBILITY / ACTIVATION (1:00)\n- 6-10 Reverse Lunge to Samson Stretch:\n\nSPECIFIC WARM UP A (8:00)\nFront Rack Lunge\n- 5/5 Front Rack Split Squat\n- 4-6 Front Rack Lunges Forward\n- 4-6 Front Rack Lunges Backward\n---\nBegin Ramp Up\n2-3 x 4-6 Reps"
+        },
+        {
+          "name": "A. WEIGHTLIFTING",
+          "tag": "WEIGHT",
+          "text": "Front Rack Lunge\n3 x 8, Build to RPE 7\n\nRest 2:00"
+        },
+        {
+          "name": "SPECIFIC WARM UP B (12:00)",
+          "tag": "NO SCORE",
+          "text": "Chest to Bar Pull up\n- 5-7 Kip Swings\n- 3-4 x 1 Kip Swing + 1 Pull up + 1 Kip Swing\n- 2-3 x 1 Pull up + 1 Chest to Bar + 1 Pull up\n- 1-2 x 5 Chest to Bars\n\nHang Clean\n- 5 Deadlifts\n- 5 High Pulls from Power Position\n- 5 Hang Power Cleans\n\nBurpee Over Bar\n- 10 Lateral Hops Over the Bar\n- 3-5 Burpees Over Bar\n\n---\nBegin Ramp Up\n2-3 x 3-6 reps"
+        },
+        {
+          "name": "B. TEAM METCON",
+          "tag": "ROUNDS/REPS",
+          "text": "In Pairs\nAMRAP 15\n6 Burpee Over Bar\n9 Hang Cleans @ 115/75lbs\n3 Chest to Bar Pull ups\n\nRX+ 3 Bar Muscle ups & 135/95lbs\n\nYou go I go, one partner completes a full set of a movement and tags their partner that continues with the next movement. etc."
+        },
+        {
+          "name": "ACCESSORY / EXTRA",
+          "tag": "COMMENT ONLY",
+          "text": "Landmine Twist\n3 x 10-16"
+        }
+      ],
+      "movements": [
+        "Front Rack Lunge",
+        "X 8, Build to RPE 7",
+        "Burpee Over Bar",
+        "Hang Clean",
+        "Chest to Bar Pull Up",
+        "You Go I Go, One Partner Completes a Full Set of a Movement and Tags Their Partner That Continues with the Next Movement. Etc.",
+        "Landmine Twist"
+      ],
+      "his_score": null,
+      "muscles": {
+        "core": {
+          "worked": {
+            "neck": 0,
+            "upper_traps": 2.05,
+            "rhomboids": 3.35,
+            "lower_traps": 3.2,
+            "front_delts": 1.75,
+            "side_delts": 0.15,
+            "rear_delts": 1.1,
+            "rotator_cuff": 0,
+            "teres_major": 3.2,
+            "upper_chest": 2.1,
+            "lower_chest": 2.1,
+            "serratus": 0.95,
+            "biceps": 2.75,
+            "triceps": 1.8,
+            "forearm_flexors": 2.7,
+            "forearm_extensors": 0.5,
+            "lats": 3.35,
+            "erectors": 1.1,
+            "abs": 4.15,
+            "obliques": 0,
+            "hip_flexors": 2.55,
+            "glutes": 6.15,
+            "glute_med": 1.4,
+            "adductors": 1.9,
+            "rectus_femoris": 3.0,
+            "vastus": 6.0,
+            "hamstrings": 4.25,
+            "gastrocnemius": 2.85,
+            "soleus": 2.7,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 0,
+            "lower_chest": 0,
+            "serratus": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          }
+        },
+        "accessory": {
+          "worked": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0.5,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 0,
+            "lower_chest": 0,
+            "serratus": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0.5,
+            "abs": 0.5,
+            "obliques": 1.0,
+            "hip_flexors": 0,
+            "glutes": 0.5,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck": 0,
+            "upper_traps": 0,
+            "rhomboids": 0,
+            "lower_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "rotator_cuff": 0,
+            "teres_major": 0,
+            "upper_chest": 0,
+            "lower_chest": 0,
+            "serratus": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearm_flexors": 0,
+            "forearm_extensors": 0,
+            "lats": 0,
+            "erectors": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "glute_med": 0,
+            "adductors": 0,
+            "rectus_femoris": 0,
+            "vastus": 0,
+            "hamstrings": 0,
+            "gastrocnemius": 0,
+            "soleus": 0,
+            "tibialis": 0
+          }
+        }
+      },
+      "groups": {
+        "core": {
+          "worked": {
+            "neck_traps": 2.05,
+            "front_delts": 1.75,
+            "side_delts": 0.15,
+            "rear_delts": 1.1,
+            "chest": 2.1,
+            "biceps": 2.75,
+            "triceps": 1.8,
+            "forearms_grip": 2.7,
+            "lats": 3.35,
+            "upper_back": 4.3,
+            "lower_back": 1.1,
+            "abs": 4.15,
+            "obliques": 0,
+            "hip_flexors": 2.55,
+            "glutes": 6.15,
+            "adductors": 1.9,
+            "abductors": 1.4,
+            "quads": 6.15,
+            "hamstrings": 4.25,
+            "calves": 2.85,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          }
+        },
+        "accessory": {
+          "worked": {
+            "neck_traps": 0,
+            "front_delts": 0.5,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0.5,
+            "abs": 0.5,
+            "obliques": 1.0,
+            "hip_flexors": 0,
+            "glutes": 0.5,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          },
+          "stretched": {
+            "neck_traps": 0,
+            "front_delts": 0,
+            "side_delts": 0,
+            "rear_delts": 0,
+            "chest": 0,
+            "biceps": 0,
+            "triceps": 0,
+            "forearms_grip": 0,
+            "lats": 0,
+            "upper_back": 0,
+            "lower_back": 0,
+            "abs": 0,
+            "obliques": 0,
+            "hip_flexors": 0,
+            "glutes": 0,
+            "adductors": 0,
+            "abductors": 0,
+            "quads": 0,
+            "hamstrings": 0,
+            "calves": 0,
+            "tibialis": 0
+          }
+        }
+      },
+      "systems": {
+        "core": {
+          "cardio": 1.6,
+          "anaerobic": 1.0,
+          "power": 1.3,
+          "coordination": 1.3,
+          "balance": 1.9,
+          "mobility": 0.3
+        },
+        "accessory": {
+          "cardio": 0,
+          "anaerobic": 0,
+          "power": 0,
+          "coordination": 0,
+          "balance": 0,
+          "mobility": 0
+        }
+      },
+      "recovery": {
+        "basis": [
+          {
+            "id": "glutes",
+            "name": "glute max",
+            "load": 6.15
+          },
+          {
+            "id": "vastus",
+            "name": "vastus (lateralis / medialis)",
+            "load": 6.0
+          },
+          {
+            "id": "hamstrings",
+            "name": "hamstrings",
+            "load": 4.25
+          },
+          {
+            "id": "abs",
+            "name": "abs (rectus abdominis)",
+            "load": 4.15
+          }
+        ],
+        "items": [
+          {
+            "name": "Figure-four stretch",
+            "type": "stretch",
+            "how": "Lie on your back, cross one ankle over the opposite thigh, and draw the uncrossed leg toward the chest. You should feel this in the back of the crossed-side hip.",
+            "dose": "2 x 30-45s each side",
+            "targets": [
+              "glutes",
+              "glute_med"
+            ]
+          },
+          {
+            "name": "Foam roll glutes",
+            "type": "soft_tissue",
+            "how": "Sit on the roller, cross one ankle over the opposite knee if it feels comfortable, and roll slowly over the back and side of the hip.",
+            "dose": "60-90s each side",
+            "targets": [
+              "glutes",
+              "glute_med"
+            ]
+          },
+          {
+            "name": "Couch stretch",
+            "type": "stretch",
+            "how": "Kneel in front of a couch or wall. Tuck one foot up the support so the shin is roughly vertical, and step the other foot forward into a lunge. Keep the ribcage tall and gently tuck the pelvis until the front of the back hip and thigh feels a stretch.",
+            "dose": "2 x 30-45s each side",
+            "targets": [
+              "hip_flexors",
+              "rectus_femoris",
+              "vastus"
+            ]
+          },
+          {
+            "name": "Foam roll hamstrings",
+            "type": "soft_tissue",
+            "how": "Sit with the roller under the back of one thigh and slowly roll from just above the knee to the sit bone, using easy pressure.",
+            "dose": "60-90s each side",
+            "targets": [
+              "hamstrings"
+            ]
+          },
+          {
+            "name": "Cat-cow",
+            "type": "mobility",
+            "how": "On hands and knees, slowly round the spine toward the ceiling, then ease the chest and tailbone the other way. Move with the breath and stay in a comfortable range.",
+            "dose": "8-10 slow rounds",
+            "targets": [
+              "erectors",
+              "abs",
+              "rhomboids",
+              "obliques"
             ]
           }
         ]
